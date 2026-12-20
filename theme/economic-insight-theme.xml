@@ -48,6 +48,7 @@ body {
   font-size: 16px;
   line-height: 1.7;
   word-break: keep-all;
+  overflow-wrap: break-word;
 }
 
 a { color: var(--accent); text-decoration: none; }
@@ -406,7 +407,7 @@ img { max-width: 100%; height: auto; }
 
 .archive-empty { color: var(--text-soft); font-size: 0.85rem; }
 
-/* ---------- comments ---------- */
+/* ---------- comments (threaded) ---------- */
 
 .comments { margin-top: 48px; }
 
@@ -418,30 +419,120 @@ img { max-width: 100%; height: auto; }
   border-bottom: 1px solid var(--line);
 }
 
-.comment {
-  padding: 12px 0;
-  border-bottom: 1px solid var(--line);
+.c-count { margin-left: 6px; font-size: 0.82rem; font-weight: 600; color: var(--text-soft); }
+
+.comment-list { margin: 0; }
+
+.c-item { padding: 14px 0 10px; border-bottom: 1px solid var(--line); }
+
+.c-head {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  margin: 0 0 5px;
 }
 
-.comment-author { margin: 0 0 4px; font-weight: 700; font-size: 0.9rem; }
-.comment-time { font-weight: 400; color: var(--text-soft); font-size: 0.78rem; margin-left: 8px; }
-.comment-body { font-size: 0.95rem; line-height: 1.65; }
-.comment-body p { margin: 0 0 0.6em; }
-.comment-empty { color: var(--text-soft); font-size: 0.88rem; padding: 10px 0; }
+.c-author { font-weight: 700; font-size: 0.9rem; }
+.c-mine { margin-left: 4px; font-size: 0.68rem; font-weight: 700; color: var(--accent); }
+.c-time { font-size: 0.76rem; color: var(--text-soft); }
+.c-to { font-size: 0.76rem; color: var(--accent); }
 
-.comment-form-wrap { margin-top: 18px; }
+.c-body { font-size: 0.95rem; line-height: 1.68; }
+.c-body p { margin: 0 0 0.6em; }
+.c-body p:last-child { margin-bottom: 0; }
 
-.comment-frame {
-  width: 100%;
+.c-actions { margin-top: 6px; }
+
+.c-reply {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-block;
+  padding: 6px 13px;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  line-height: 1.4;
+}
+
+.c-reply:hover { filter: brightness(0.96); }
+.c-reply:active { transform: translateY(1px); }
+
+.c-replies {
+  margin: 10px 0 0 10px;
+  padding-left: 14px;
+  border-left: 2px solid var(--line);
+}
+
+.c-replies .c-item { padding: 10px 0 8px; }
+.c-replies .c-item:last-child { border-bottom: 0; padding-bottom: 0; }
+
+.c-slot:empty { display: none; }
+
+.comment-empty { color: var(--text-soft); font-size: 0.88rem; padding: 12px 0; }
+
+/* 댓글 입력 폼 (답글을 쓸 때 해당 댓글 아래로 이동) */
+.c-form {
+  margin: 14px 0 4px;
+  padding: 12px;
+  background: var(--bg-soft);
   border: 1px solid var(--line);
   border-radius: var(--radius);
+}
+
+.c-replies .c-form { margin-left: 0; }
+
+.c-form-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0 0 8px;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.c-cancel {
+  appearance: none;
+  -webkit-appearance: none;
+  padding: 5px 11px;
+  font: inherit;
+  font-size: 0.76rem;
+  color: var(--text-soft);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.c-cancel.is-hidden { display: none; }
+
+.comment-frame {
+  display: block;
+  width: 100%;
+  height: 320px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
   background: #ffffff;
 }
 
 .comment-alt {
-  margin: 6px 0 0;
+  margin: 8px 0 0;
   font-size: 0.78rem;
-  text-align: right;
+  color: var(--text-soft);
+}
+
+.comment-alt a { font-weight: 700; }
+
+.c-note {
+  margin: 10px 0 0;
+  font-size: 0.76rem;
+  color: var(--text-soft);
 }
 
 /* ---------- error / empty ---------- */
@@ -466,17 +557,62 @@ img { max-width: 100%; height: auto; }
 
 .site-footer .widget { margin: 0; }
 
-/* ---------- responsive ---------- */
+/* ---------- responsive ----------
+   데스크톱(윈도우) / 아이패드 10세대 820pt·1180pt / 아이폰 12 390pt 대응
+   -------------------------------------------------------------- */
 
-@media (max-width: 900px) {
-  .site-layout {
-    grid-template-columns: 1fr;
-    gap: 32px;
-  }
+/* 데스크톱 & 태블릿 가로: 사이드바가 길어도 화면을 넘지 않게 */
+@media (min-width: 1024px) {
+  .site-side { max-height: calc(100vh - 40px); overflow-y: auto; }
+}
+
+/* 태블릿 세로 이하 (아이패드 10세대 세로 820pt 포함): 1단 구성 */
+@media (max-width: 1023px) {
+  .site { padding: 0 24px; }
+  .site-layout { grid-template-columns: 1fr; gap: 28px; padding: 24px 0 48px; }
   .site-side { position: static; order: 2; }
   .site-main { order: 1; }
   .site-header { padding: 28px 0 18px; }
-  .post-single .post-title { font-size: 1.45rem; }
+  .post-single .post-title { font-size: 1.55rem; }
+  .comment-frame { height: 430px; }
+  .archive-box { padding: 16px; }
+}
+
+/* 휴대폰 (아이폰 12 390pt 등) */
+@media (max-width: 640px) {
+  .site { padding: 0 16px; }
+  .site-layout { padding: 18px 0 40px; gap: 24px; }
+  .site-header { padding: 22px 0 14px; }
+  .site-title { font-size: 1.35rem; }
+  .site-desc { font-size: 0.88rem; }
+  .page-title { font-size: 1.05rem; }
+  .tl-year-h { font-size: 1.25rem; }
+  .tl-month-h { font-size: 1.05rem; }
+  .tl-month { padding-left: 0; }
+  .tl-week { margin-left: 2px; padding-left: 12px; }
+  .post-card { padding: 12px 13px; }
+  .post-card-title { font-size: 1rem; }
+  .post-single .post-title { font-size: 1.32rem; }
+  .post-date-line { gap: 8px; padding-bottom: 16px; margin-bottom: 22px; }
+  .post-body { font-size: 1rem; line-height: 1.8; }
+  .post-body table { display: block; overflow-x: auto; }
+  .pager { font-size: 0.86rem; }
+  .pager a { padding: 10px 12px; }
+  .c-replies { margin-left: 4px; padding-left: 10px; }
+  .c-form { padding: 10px; }
+  .comment-frame { height: 470px; }
+}
+
+/* 터치 기기(아이패드·아이폰): 탭하기 좋은 크기로 */
+@media (hover: none) {
+  .post-card:hover { border-color: var(--line); }
+  .post-card:hover .post-card-title { color: inherit; }
+  .archive-tree summary { padding: 9px 0; }
+  .ar-day-group li { margin: 3px 0; }
+  .ar-day-group li a { display: inline-block; padding: 3px 0; }
+  .c-reply { padding: 9px 16px; font-size: 0.8rem; }
+  .c-cancel { padding: 8px 14px; }
+  .pager a { padding: 11px 14px; }
 }
 ]]></b:skin>
 </head>
@@ -526,16 +662,22 @@ img { max-width: 100%; height: auto; }
                   </article>
 
                   <b:if cond='data:view.isPost and data:post.allowComments'>
-                    <section class='comments' expr:data-post-id='data:post.id' id='comments'>
-                      <h2 class='comments-h'>댓글</h2>
-                      <div class='comment-list'>
+                    <section class='comments' expr:data-form-src='data:post.commentFormIframeSrc' expr:data-popup-src='"https://www.blogger.com/comment.g?blogID=" + data:blog.blogId + "&amp;postID=" + data:post.id' expr:data-post-id='data:post.id' id='comments'>
+                      <h2 class='comments-h'>댓글<span class='c-count' id='c-count'></span></h2>
+                      <div class='comment-list' id='comment-list'>
                         <p class='comment-empty'>댓글을 불러오는 중&#8230;</p>
                       </div>
-                      <div class='comment-form-wrap'>
-                        <iframe allowtransparency='true' class='comment-frame' expr:src='data:post.commentFormIframeSrc' frameborder='0' height='320' id='comment-editor' name='comment-editor' scrolling='auto' width='100%'/>
-                        <p class='comment-alt'>
-                          <a expr:href='"https://www.blogger.com/comment.g?blogID=" + data:blog.blogId + "&amp;postID=" + data:post.id' rel='nofollow' target='_blank'>새 창에서 댓글 쓰기</a>
-                        </p>
+                      <div class='c-slot' id='c-slot-root'>
+                        <div class='c-form' id='comment-form-host'>
+                          <p class='c-form-head'>
+                            <span id='c-form-target'>새 댓글 쓰기</span>
+                            <button class='c-cancel is-hidden' id='c-form-cancel' type='button'>답글 취소</button>
+                          </p>
+                          <iframe allowtransparency='true' class='comment-frame' expr:src='data:post.commentFormIframeSrc' frameborder='0' id='comment-editor' name='comment-editor' scrolling='auto' width='100%'/>
+                          <p class='comment-alt'>
+                            입력창이 비어 있거나 오류가 나면 <a id='c-popup-link' rel='nofollow' target='_blank'>새 탭에서 쓰기</a>를 눌러주세요. (아이패드·아이폰 사파리)
+                          </p>
+                        </div>
                       </div>
                     </section>
                   </b:if>
@@ -634,6 +776,29 @@ img { max-width: 100%; height: auto; }
     'use strict';
 
     var DAY_NAMES = ['일', '월', '화', '수', '목', '금', '토'];
+    var MON_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
+                  'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    var DOW_EN = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+
+    // 피드의 시각은 블로그 기준 시간대로 고정해서 읽는다.
+    // (그러지 않으면 해외에서 볼 때 날짜가 하루씩 밀려 연·월·주·일 분류가 어긋남)
+    function blogDate(iso) {
+      var m = String(iso || '').match(
+        /^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})(?::(\d{2}))?/);
+      if (!m) return new Date(iso);
+      return new Date(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], +(m[6] || 0));
+    }
+
+    // 제목이 비어 있는 글은 "Dec 20, Sun" 형식의 날짜 제목으로 표시
+    function dateTitle(d) {
+      return MON_EN[d.getMonth()] + ' ' + d.getDate() + ', ' + DOW_EN[d.getDay()];
+    }
+
+    function titleOf(raw, d) {
+      var t = (raw || '').replace(/\s+/g, ' ').trim();
+      if (t) return t;
+      return (d && !isNaN(d.getTime())) ? dateTitle(d) : '(제목 없음)';
+    }
 
     // 주차 규칙: 1~7일 = 1주차, 8~14일 = 2주차, ...
     function weekOfMonth(d) {
@@ -745,7 +910,7 @@ img { max-width: 100%; height: auto; }
       var items = cards.map(function (card) {
         var t = card.querySelector('.post-card-date');
         if (t) t.style.display = 'none'; // 그룹 헤더와 중복되는 개별 날짜 숨김
-        return { date: new Date(card.getAttribute('data-date')), node: card };
+        return { date: blogDate(card.getAttribute('data-date')), node: card };
       });
 
       timeline.innerHTML = '';
@@ -756,51 +921,231 @@ img { max-width: 100%; height: auto; }
     function fillWeekBadges() {
       var spans = document.querySelectorAll('.js-week');
       for (var i = 0; i < spans.length; i++) {
-        var d = new Date(spans[i].getAttribute('data-date'));
+        var d = blogDate(spans[i].getAttribute('data-date'));
         if (isNaN(d.getTime())) continue;
         spans[i].textContent = (d.getMonth() + 1) + '월 ' + weekOfMonth(d) + '주차';
       }
     }
 
-    /* ---------- 댓글: 게시글의 댓글 피드를 불러와 표시 ---------- */
+    /* ---------- 댓글: 타래(답글) 구조 + 오래된 순 ---------- */
     function fmtDateTime(d) {
       var h = d.getHours(), min = d.getMinutes();
       return d.getFullYear() + '. ' + (d.getMonth() + 1) + '. ' + d.getDate() + '. '
         + (h < 10 ? '0' + h : h) + ':' + (min < 10 ? '0' + min : min);
     }
 
-    function loadComments() {
-      var sec = document.getElementById('comments');
-      if (!sec || sec.getAttribute('data-loaded')) return;
-      var postId = sec.getAttribute('data-post-id');
-      if (!postId) return;
-      sec.setAttribute('data-loaded', '1');
-      var list = sec.querySelector('.comment-list');
-      if (!list) return;
+    var formParentId = null;   // 현재 답글 대상 댓글 번호 (없으면 새 댓글)
+    var popupUsed = false;     // 새 탭에서 쓰기를 사용했는지
+    var commentUIBound = false;
 
-      fetchJson('/feeds/' + postId + '/comments/default?alt=json&max-results=200', function (entries) {
+    function commentsSection() { return document.getElementById('comments'); }
+
+    function idFromTag(tag) {
+      var m = (tag || '').match(/post-(\d+)/);
+      return m ? m[1] : null;
+    }
+
+    function parentRef(entry) {
+      var r = entry['thr$in-reply-to'];
+      if (!r) return null;
+      if (Object.prototype.toString.call(r) === '[object Array]') r = r[0];
+      return r ? idFromTag(r.ref || r.href || '') : null;
+    }
+
+    // 답글 입력 폼을 특정 댓글 아래(또는 맨 아래)로 이동
+    function openForm(slot, parentId, name) {
+      var sec = commentsSection();
+      var host = document.getElementById('comment-form-host');
+      if (!sec || !host || !slot) return;
+
+      var changed = (formParentId !== parentId) || (host.parentNode !== slot);
+      slot.appendChild(host);
+      formParentId = parentId || null;
+
+      var base = sec.getAttribute('data-form-src') || '';
+      var frame = document.getElementById('comment-editor');
+      if (frame && base && changed) {
+        frame.src = parentId ? (base + '&parentID=' + parentId) : base;
+      }
+
+      var label = document.getElementById('c-form-target');
+      if (label) label.textContent = parentId ? (name + '님에게 답글 쓰기') : '새 댓글 쓰기';
+
+      var cancel = document.getElementById('c-form-cancel');
+      if (cancel) cancel.className = parentId ? 'c-cancel' : 'c-cancel is-hidden';
+
+      var pl = document.getElementById('c-popup-link');
+      var popup = sec.getAttribute('data-popup-src') || '';
+      if (pl && popup) pl.href = parentId ? (popup + '&parentID=' + parentId) : popup;
+
+      if (parentId && changed) {
+        try { host.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+        catch (e) { host.scrollIntoView(); }
+      }
+    }
+
+    function resetForm() {
+      var root = document.getElementById('c-slot-root');
+      if (root) openForm(root, null, null);
+    }
+
+    function makeCommentNode(c) {
+      var item = el('div', 'c-item');
+
+      var head = el('div', 'c-head');
+      head.appendChild(el('span', 'c-author', c.author));
+      if (c.replyToName) head.appendChild(el('span', 'c-to', '↳ ' + c.replyToName));
+      if (!isNaN(c.date.getTime())) head.appendChild(el('span', 'c-time', fmtDateTime(c.date)));
+      item.appendChild(head);
+
+      var body = el('div', 'c-body');
+      body.innerHTML = c.content;
+      item.appendChild(body);
+
+      var slot = el('div', 'c-slot');
+      slot.id = 'c-slot-' + c.id;
+
+      var act = el('div', 'c-actions');
+      var btn = el('button', 'c-reply', '답글');
+      btn.type = 'button';
+      btn.onclick = function () { openForm(slot, c.id, c.author); };
+      act.appendChild(btn);
+      item.appendChild(act);
+
+      item.appendChild(slot);
+      return item;
+    }
+
+    function loadComments() {
+      var sec = commentsSection();
+      if (!sec || sec.getAttribute('data-loading')) return;
+      var postId = sec.getAttribute('data-post-id');
+      var list = sec.querySelector('.comment-list');
+      if (!postId || !list) return;
+      sec.setAttribute('data-loading', '1');
+
+      // 새로고침 버튼 (최초 1회만 생성)
+      var heading = sec.querySelector('.comments-h');
+      if (heading && !document.getElementById('c-refresh')) {
+        var rf = el('button', 'c-cancel', '새로고침');
+        rf.id = 'c-refresh';
+        rf.type = 'button';
+        rf.style.marginLeft = '10px';
+        rf.style.verticalAlign = 'middle';
+        rf.onclick = function () { loadComments(); };
+        heading.appendChild(rf);
+      }
+
+      var pl = document.getElementById('c-popup-link');
+      var popup = sec.getAttribute('data-popup-src') || '';
+      if (pl && popup) {
+        if (!pl.getAttribute('href')) pl.href = popup;
+        pl.onclick = function () { popupUsed = true; };
+      }
+
+      fetchJson('/feeds/' + postId + '/comments/default?alt=json&max-results=500', function (entries) {
+        sec.removeAttribute('data-loading');
+
+        // 폼을 안전한 곳으로 옮겨두고 목록을 다시 그림 (입력 중인 내용 보호)
+        var root = document.getElementById('c-slot-root');
+        var host = document.getElementById('comment-form-host');
+        if (root && host) root.appendChild(host);
         list.innerHTML = '';
+
+        var count = document.getElementById('c-count');
+
         if (entries === null) {
-          list.appendChild(el('p', 'comment-empty', '댓글을 불러오지 못했습니다.'));
+          list.appendChild(el('p', 'comment-empty', '댓글을 불러오지 못했습니다. 새로고침해 주세요.'));
           return;
         }
-        if (!entries.length) {
-          list.appendChild(el('p', 'comment-empty', '아직 댓글이 없습니다. 첫 댓글을 남겨보세요.'));
-          return;
-        }
+
+        var byId = {}, all = [];
         entries.forEach(function (entry) {
-          var item = el('div', 'comment');
-          var author = (entry.author && entry.author[0] && entry.author[0].name && entry.author[0].name.$t) || '익명';
-          var head = el('p', 'comment-author', author);
-          var d = new Date(entry.published.$t);
-          if (!isNaN(d.getTime())) head.appendChild(el('span', 'comment-time', fmtDateTime(d)));
-          item.appendChild(head);
-          var body = el('div', 'comment-body');
-          body.innerHTML = (entry.content && entry.content.$t) || '';
-          item.appendChild(body);
-          list.appendChild(item);
+          var id = idFromTag((entry.id && entry.id.$t) || '');
+          if (!id) return;
+          var pid = parentRef(entry);
+          if (pid === postId) pid = null;           // 글에 직접 단 댓글 = 최상위
+          var c = {
+            id: id,
+            parent: pid,
+            author: (entry.author && entry.author[0] && entry.author[0].name && entry.author[0].name.$t) || '익명',
+            content: (entry.content && entry.content.$t) || '',
+            date: blogDate(entry.published.$t),
+            kids: []
+          };
+          byId[id] = c;
+          all.push(c);
         });
+
+        // 오래된 순(시간순) 정렬 — 타래를 위에서 아래로 읽도록
+        all.sort(function (a, b) { return a.date - b.date; });
+
+        var roots = [];
+        all.forEach(function (c) {
+          var p = c.parent ? byId[c.parent] : null;
+          if (!p) { roots.push(c); return; }
+          c.replyToName = p.author;
+          // 답글의 답글은 블로거 규칙대로 최상위 타래에 이어 붙임
+          var guard = 0;
+          while (p.parent && byId[p.parent] && guard++ < 50) p = byId[p.parent];
+          p.kids.push(c);
+        });
+
+        if (count) count.textContent = all.length ? '(' + all.length + ')' : '';
+
+        if (!all.length) {
+          list.appendChild(el('p', 'comment-empty', '아직 댓글이 없습니다. 첫 댓글을 남겨보세요.'));
+        } else {
+          roots.forEach(function (c) {
+            var node = makeCommentNode(c);
+            if (c.kids.length) {
+              var wrap = el('div', 'c-replies');
+              c.kids.forEach(function (k) { wrap.appendChild(makeCommentNode(k)); });
+              node.insertBefore(wrap, node.querySelector('.c-slot'));
+            }
+            list.appendChild(node);
+          });
+        }
+
+        // 답글을 쓰던 중이었다면 폼을 원래 자리로 되돌림
+        var back = formParentId ? document.getElementById('c-slot-' + formParentId) : null;
+        if (back && host) back.appendChild(host);
+        else if (formParentId) resetForm();
       });
+    }
+
+    function initCommentUI() {
+      var sec = commentsSection();
+      if (!sec) return;
+
+      var cancel = document.getElementById('c-form-cancel');
+      if (cancel) cancel.onclick = function () { resetForm(); };
+
+      if (commentUIBound) { loadComments(); return; }
+      commentUIBound = true;
+
+      // 새 탭에서 댓글을 쓰고 돌아오면 목록만 갱신
+      window.addEventListener('focus', function () {
+        if (!popupUsed) return;
+        popupUsed = false;
+        setTimeout(loadComments, 400);
+      });
+
+      // 블로거 입력창이 높이를 알려주면 그만큼 늘려줌 (모바일에서 잘림 방지)
+      window.addEventListener('message', function (e) {
+        if (!/^https:\/\/([a-z0-9-]+\.)*blogger\.com$/.test(e.origin || '')) return;
+        var h = 0, d = e.data;
+        if (typeof d === 'number') h = d;
+        else if (d && typeof d === 'object') h = d.height || d.h || 0;
+        else if (typeof d === 'string') {
+          try { var o = JSON.parse(d); h = o.height || o.h || 0; }
+          catch (err) { var m = d.match(/height["':= ]+(\d+)/); if (m) h = parseInt(m[1], 10); }
+        }
+        var frame = document.getElementById('comment-editor');
+        if (frame && h > 120 && h < 2000) frame.style.height = h + 'px';
+      });
+
+      loadComments();
     }
 
     /* ---------- 3. 예비 렌더링: 위젯이 본문을 못 그리면 피드로 직접 그림 ---------- */
@@ -821,10 +1166,10 @@ img { max-width: 100%; height: auto; }
             if (path !== here) continue;
 
             var entry = entries[i];
-            var d = new Date(entry.published.$t);
+            var d = blogDate(entry.published.$t);
             var art = el('article', 'post post-single');
             var head = el('header', 'post-header');
-            head.appendChild(el('h1', 'post-title', entry.title.$t || '(제목 없음)'));
+            head.appendChild(el('h1', 'post-title', titleOf(entry.title.$t, d)));
             var dateLine = el('div', 'post-date-line');
             dateLine.appendChild(el('time', 'post-date',
               d.getFullYear() + '년 ' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일 (' + DAY_NAMES[d.getDay()] + ')'));
@@ -839,22 +1184,44 @@ img { max-width: 100%; height: auto; }
             // 예비 렌더링에서도 댓글 표시/입력 지원 (피드 항목 id에서 블로그/글 번호 추출)
             var ids = ((entry.id && entry.id.$t) || '').match(/blog-(\d+)\.post-(\d+)/);
             if (ids) {
+              var popupBase = 'https://www.blogger.com/comment.g?blogID=' + ids[1] + '&postID=' + ids[2];
               var sec = el('section', 'comments');
               sec.id = 'comments';
               sec.setAttribute('data-post-id', ids[2]);
-              sec.appendChild(el('h2', 'comments-h', '댓글'));
+              sec.setAttribute('data-popup-src', popupBase);
+              var h2 = el('h2', 'comments-h', '댓글');
+              h2.appendChild(el('span', 'c-count', ''))
+              h2.lastChild.id = 'c-count';
+              sec.appendChild(h2);
               var list = el('div', 'comment-list');
+              list.id = 'comment-list';
               list.appendChild(el('p', 'comment-empty', '댓글을 불러오는 중…'));
               sec.appendChild(list);
-              var wrap = el('div', 'comment-form-wrap');
-              var write = el('a', null, '댓글 쓰기');
-              write.href = 'https://www.blogger.com/comment.g?blogID=' + ids[1] + '&postID=' + ids[2];
+              var rootSlot = el('div', 'c-slot');
+              rootSlot.id = 'c-slot-root';
+              var host = el('div', 'c-form');
+              host.id = 'comment-form-host';
+              var fh = el('p', 'c-form-head');
+              var ft = el('span', null, '새 댓글 쓰기');
+              ft.id = 'c-form-target';
+              fh.appendChild(ft);
+              var fc = el('button', 'c-cancel is-hidden', '답글 취소');
+              fc.id = 'c-form-cancel';
+              fc.type = 'button';
+              fh.appendChild(fc);
+              host.appendChild(fh);
+              var alt = el('p', 'comment-alt');
+              var write = el('a', null, '새 탭에서 쓰기');
+              write.id = 'c-popup-link';
+              write.href = popupBase;
               write.target = '_blank';
               write.rel = 'nofollow';
-              wrap.appendChild(write);
-              sec.appendChild(wrap);
+              alt.appendChild(write);
+              host.appendChild(alt);
+              rootSlot.appendChild(host);
+              sec.appendChild(rootSlot);
               box.appendChild(sec);
-              loadComments();
+              initCommentUI();
             }
 
             var nav = el('nav', 'pager');
@@ -872,12 +1239,12 @@ img { max-width: 100%; height: auto; }
           var items = [];
           entries.forEach(function (entry) {
             var link = altLink(entry);
-            var d = new Date(entry.published.$t);
+            var d = blogDate(entry.published.$t);
             if (!link || isNaN(d.getTime())) return;
             var card = el('article', 'post-card');
             var a = el('a', 'post-card-link');
             a.href = link;
-            a.appendChild(el('h2', 'post-card-title', entry.title.$t || '(제목 없음)'));
+            a.appendChild(el('h2', 'post-card-title', titleOf(entry.title.$t, d)));
             var snippet = ((entry.summary && entry.summary.$t) || '').replace(/\s+/g, ' ').trim();
             if (snippet.length > 130) snippet = snippet.slice(0, 130) + '…';
             if (snippet) a.appendChild(el('p', 'post-card-snippet', snippet));
@@ -915,9 +1282,9 @@ img { max-width: 100%; height: auto; }
       var posts = [];
       entries.forEach(function (entry) {
         var link = altLink(entry);
-        var d = new Date(entry.published.$t);
+        var d = blogDate(entry.published.$t);
         if (!link || isNaN(d.getTime())) return;
-        posts.push({ title: entry.title.$t || '(제목 없음)', url: link, date: d });
+        posts.push({ title: titleOf(entry.title.$t, d), url: link, date: d });
       });
 
       posts.sort(function (a, b) { return b.date - a.date; });
@@ -992,12 +1359,34 @@ img { max-width: 100%; height: auto; }
       });
     }
 
+    /* ---------- 제목이 비어 있는 글에 날짜 제목 채우기 ---------- */
+    function applyDateTitles() {
+      var cards = document.querySelectorAll('.post-card');
+      for (var i = 0; i < cards.length; i++) {
+        var h = cards[i].querySelector('.post-card-title');
+        if (!h || h.textContent.replace(/\s+/g, '')) continue;
+        var d = blogDate(cards[i].getAttribute('data-date'));
+        if (!isNaN(d.getTime())) h.textContent = dateTitle(d);
+      }
+
+      var ph = document.querySelector('.post-single .post-title');
+      if (ph && !ph.textContent.replace(/\s+/g, '')) {
+        var t = document.querySelector('.post-single .post-date');
+        var pd = t ? blogDate(t.getAttribute('datetime')) : null;
+        if (pd && !isNaN(pd.getTime())) {
+          ph.textContent = dateTitle(pd);
+          try { document.title = dateTitle(pd); } catch (e) {}
+        }
+      }
+    }
+
     function init() {
+      applyDateTitles();
       buildTimeline();
       fillWeekBadges();
       buildFallback();
       buildArchive();
-      loadComments();
+      initCommentUI();
     }
 
     if (document.readyState === 'loading') {
