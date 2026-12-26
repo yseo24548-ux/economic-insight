@@ -407,102 +407,32 @@ img { max-width: 100%; height: auto; }
 
 .archive-empty { color: var(--text-soft); font-size: 0.85rem; }
 
-/* ---------- comments (threaded) ---------- */
+/* ---------- comments ---------- */
 
-.comments { margin-top: 48px; }
+.comments { margin-top: 52px; }
 
 .comments-h {
-  font-size: 1.1rem;
-  font-weight: 700;
-  margin: 0 0 4px;
-  padding-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  margin: 0;
+  padding-bottom: 12px;
   border-bottom: 1px solid var(--line);
 }
 
-.c-count { margin-left: 6px; font-size: 0.82rem; font-weight: 600; color: var(--text-soft); }
+.c-count { font-size: 0.85rem; font-weight: 700; color: var(--accent); }
 
-.comment-list { margin: 0; }
-
-.c-item { padding: 14px 0 10px; border-bottom: 1px solid var(--line); }
-
-.c-head {
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 6px 10px;
-  margin: 0 0 5px;
-}
-
-.c-author { font-weight: 700; font-size: 0.9rem; }
-.c-mine { margin-left: 4px; font-size: 0.68rem; font-weight: 700; color: var(--accent); }
-.c-time { font-size: 0.76rem; color: var(--text-soft); }
-.c-to { font-size: 0.76rem; color: var(--accent); }
-
-.c-body { font-size: 0.95rem; line-height: 1.68; }
-.c-body p { margin: 0 0 0.6em; }
-.c-body p:last-child { margin-bottom: 0; }
-
-.c-actions { margin-top: 6px; }
-
-.c-reply {
+.c-refresh {
   appearance: none;
   -webkit-appearance: none;
-  display: inline-block;
-  padding: 6px 13px;
-  font: inherit;
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: var(--accent);
-  background: var(--accent-soft);
-  border: 0;
-  border-radius: 999px;
-  cursor: pointer;
-  line-height: 1.4;
-}
-
-.c-reply:hover { filter: brightness(0.96); }
-.c-reply:active { transform: translateY(1px); }
-
-.c-replies {
-  margin: 10px 0 0 10px;
-  padding-left: 14px;
-  border-left: 2px solid var(--line);
-}
-
-.c-replies .c-item { padding: 10px 0 8px; }
-.c-replies .c-item:last-child { border-bottom: 0; padding-bottom: 0; }
-
-.c-slot:empty { display: none; }
-
-.comment-empty { color: var(--text-soft); font-size: 0.88rem; padding: 12px 0; }
-
-/* 댓글 입력 폼 (답글을 쓸 때 해당 댓글 아래로 이동) */
-.c-form {
-  margin: 14px 0 4px;
-  padding: 12px;
-  background: var(--bg-soft);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-}
-
-.c-replies .c-form { margin-left: 0; }
-
-.c-form-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  margin: 0 0 8px;
-  font-size: 0.82rem;
-  font-weight: 700;
-}
-
-.c-cancel {
-  appearance: none;
-  -webkit-appearance: none;
+  margin-left: auto;
   padding: 5px 11px;
   font: inherit;
-  font-size: 0.76rem;
+  font-size: 0.74rem;
+  font-weight: 600;
   color: var(--text-soft);
   background: transparent;
   border: 1px solid var(--line);
@@ -510,30 +440,169 @@ img { max-width: 100%; height: auto; }
   cursor: pointer;
 }
 
+.c-refresh:hover { color: var(--accent); border-color: var(--accent); }
+
+.comment-list { margin: 0; }
+
+.c-node + .c-node { border-top: 1px solid var(--line); }
+
+.c-item { display: flex; gap: 11px; padding: 15px 0 10px; }
+
+.c-avatar {
+  flex: 0 0 auto;
+  width: 34px;
+  height: 34px;
+  margin-top: 1px;
+  border-radius: 50%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent-soft);
+  background-size: cover;
+  background-position: center;
+  color: var(--accent);
+  font-size: 0.86rem;
+  font-weight: 800;
+  line-height: 1;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.c-main { flex: 1 1 auto; min-width: 0; }
+
+.c-head {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 3px 8px;
+  margin: 0 0 3px;
+}
+
+.c-author { font-weight: 700; font-size: 0.89rem; }
+.c-to { font-size: 0.75rem; color: var(--text-soft); }
+.c-to b { font-weight: 700; color: var(--accent); }
+.c-time { font-size: 0.74rem; color: var(--text-soft); }
+
+.c-body { font-size: 0.94rem; line-height: 1.7; }
+.c-body p { margin: 0 0 0.55em; }
+.c-body p:last-child { margin-bottom: 0; }
+.c-body a { word-break: break-all; }
+
+.c-actions { margin-top: 4px; }
+
+.c-reply {
+  appearance: none;
+  -webkit-appearance: none;
+  padding: 5px 10px;
+  margin-left: -10px;
+  font: inherit;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--text-soft);
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  line-height: 1.4;
+}
+
+.c-reply:hover { color: var(--accent); background: var(--accent-soft); }
+.c-reply:active { transform: translateY(1px); }
+
+/* 타래: 아바타 아래로 떨어지는 가는 세로선 */
+.c-replies {
+  margin: 0 0 0 17px;
+  padding-left: 27px;
+  border-left: 2px solid var(--line);
+}
+
+.c-replies > .c-node:first-child > .c-item { padding-top: 4px; }
+.c-replies > .c-node:last-child > .c-item { padding-bottom: 14px; }
+
+.c-slot:empty { display: none; }
+
+.comment-empty {
+  margin: 0;
+  padding: 24px 0;
+  color: var(--text-soft);
+  font-size: 0.88rem;
+  text-align: center;
+}
+
+/* ---------- 댓글 입력 (답글 시 해당 댓글 아래로 이동) ---------- */
+
+.c-form {
+  margin: 18px 0 0;
+  padding: 14px;
+  background: var(--bg-soft);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+.c-replies .c-form { margin: 12px 0 14px; }
+
+.c-form-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0 0 10px;
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+.c-form-head b { color: var(--accent); }
+
+.c-cancel {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: 0 0 auto;
+  padding: 6px 12px;
+  font: inherit;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--text-soft);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.c-cancel:hover { color: var(--accent); border-color: var(--accent); }
 .c-cancel.is-hidden { display: none; }
 
 .comment-frame {
   display: block;
   width: 100%;
-  height: 320px;
+  height: 300px;
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: 10px;
   background: #ffffff;
+  color-scheme: light;
 }
 
-.comment-alt {
-  margin: 8px 0 0;
-  font-size: 0.78rem;
-  color: var(--text-soft);
-}
-
-.comment-alt a { font-weight: 700; }
-
-.c-note {
-  margin: 10px 0 0;
+/* 입력창이 안 뜰 때만 펼쳐보는 도움말 */
+.c-help {
+  margin: 10px 2px 0;
   font-size: 0.76rem;
   color: var(--text-soft);
+  line-height: 1.7;
 }
+
+.c-help summary {
+  cursor: pointer;
+  list-style: none;
+  font-weight: 600;
+}
+
+.c-help summary::-webkit-details-marker { display: none; }
+.c-help summary::before { content: '?'; display: inline-block; width: 15px; height: 15px;
+  margin-right: 6px; border-radius: 50%; background: var(--line); color: var(--text-soft);
+  font-size: 0.68rem; font-weight: 800; text-align: center; line-height: 15px; vertical-align: 1px; }
+
+.c-help p { margin: 8px 0 0; }
+.c-help b { color: var(--text); }
 
 /* ---------- error / empty ---------- */
 
@@ -670,13 +739,16 @@ img { max-width: 100%; height: auto; }
                       <div class='c-slot' id='c-slot-root'>
                         <div class='c-form' id='comment-form-host'>
                           <p class='c-form-head'>
-                            <span id='c-form-target'>새 댓글 쓰기</span>
+                            <span id='c-form-target'>댓글 쓰기</span>
                             <button class='c-cancel is-hidden' id='c-form-cancel' type='button'>답글 취소</button>
                           </p>
+                          <a id='comment-form'/>
                           <iframe allowtransparency='true' class='comment-frame' expr:src='data:post.commentFormIframeSrc' frameborder='0' id='comment-editor' name='comment-editor' scrolling='auto' width='100%'/>
-                          <p class='comment-alt'>
-                            입력창이 비어 있거나 오류가 나면 <a id='c-popup-link' rel='nofollow' target='_blank'>새 탭에서 쓰기</a>를 눌러주세요. (아이패드·아이폰 사파리)
-                          </p>
+                          <details class='c-help'>
+                            <summary>입력창이 비어 있거나 로그인이 안 되나요?</summary>
+                            <p>사파리가 구글 로그인 쿠키를 막고 있어서입니다. 아이패드·아이폰에서 <b>설정 → 앱 → Safari → 고급 → 크로스 사이트 추적 방지</b>를 끄고 이 페이지를 새로고침하면, 창을 띄우지 않고 이 자리에서 바로 써집니다.</p>
+                            <p>지금 바로 쓰려면 <a id='c-popup-link' rel='nofollow' target='_blank'>새 탭에서 쓰기</a>를 누르세요. 답글 대상은 그대로 유지되고, 돌아오면 목록이 자동으로 갱신됩니다.</p>
+                          </details>
                         </div>
                       </div>
                     </section>
@@ -934,6 +1006,30 @@ img { max-width: 100%; height: auto; }
         + (h < 10 ? '0' + h : h) + ':' + (min < 10 ? '0' + min : min);
     }
 
+    // "방금 / 12분 전 / 3시간 전 / 어제 / 12월 20일" 형태
+    function relTime(d) {
+      var diff = (Date.now() - d.getTime()) / 1000;
+      if (diff < 0) diff = 0;
+      if (diff < 60) return '방금';
+      if (diff < 3600) return Math.floor(diff / 60) + '분 전';
+      if (diff < 86400) return Math.floor(diff / 3600) + '시간 전';
+      if (diff < 172800) return '어제';
+      var now = new Date();
+      var ym = (d.getMonth() + 1) + '월 ' + d.getDate() + '일';
+      return d.getFullYear() === now.getFullYear() ? ym : (d.getFullYear() + '년 ' + ym);
+    }
+
+    function avatarNode(name, src) {
+      var a = el('div', 'c-avatar');
+      if (src && !/blank\.gif|anon|\/s\d+-c\/photo\.jpg$/.test(src)) {
+        a.style.backgroundImage = 'url("' + src.replace(/"/g, '') + '")';
+        a.style.backgroundColor = 'transparent';
+      } else {
+        a.textContent = (name || '?').charAt(0).toUpperCase();
+      }
+      return a;
+    }
+
     var formParentId = null;   // 현재 답글 대상 댓글 번호 (없으면 새 댓글)
     var popupUsed = false;     // 새 탭에서 쓰기를 사용했는지
     var commentUIBound = false;
@@ -969,7 +1065,17 @@ img { max-width: 100%; height: auto; }
       }
 
       var label = document.getElementById('c-form-target');
-      if (label) label.textContent = parentId ? (name + '님에게 답글 쓰기') : '새 댓글 쓰기';
+      if (label) {
+        if (parentId) {
+          label.innerHTML = '';
+          var b = document.createElement('b');
+          b.textContent = name;
+          label.appendChild(b);
+          label.appendChild(document.createTextNode('님에게 답글'));
+        } else {
+          label.textContent = '댓글 쓰기';
+        }
+      }
 
       var cancel = document.getElementById('c-form-cancel');
       if (cancel) cancel.className = parentId ? 'c-cancel' : 'c-cancel is-hidden';
@@ -990,17 +1096,32 @@ img { max-width: 100%; height: auto; }
     }
 
     function makeCommentNode(c) {
+      var node = el('div', 'c-node');
       var item = el('div', 'c-item');
+      item.appendChild(avatarNode(c.author, c.photo));
+
+      var main = el('div', 'c-main');
 
       var head = el('div', 'c-head');
       head.appendChild(el('span', 'c-author', c.author));
-      if (c.replyToName) head.appendChild(el('span', 'c-to', '↳ ' + c.replyToName));
-      if (!isNaN(c.date.getTime())) head.appendChild(el('span', 'c-time', fmtDateTime(c.date)));
-      item.appendChild(head);
+      if (c.replyToName) {
+        var to = el('span', 'c-to', '');
+        var b = document.createElement('b');
+        b.textContent = c.replyToName;
+        to.appendChild(document.createTextNode('→ '));
+        to.appendChild(b);
+        head.appendChild(to);
+      }
+      if (!isNaN(c.date.getTime())) {
+        var t = el('span', 'c-time', relTime(c.date));
+        t.title = fmtDateTime(c.date);
+        head.appendChild(t);
+      }
+      main.appendChild(head);
 
       var body = el('div', 'c-body');
       body.innerHTML = c.content;
-      item.appendChild(body);
+      main.appendChild(body);
 
       var slot = el('div', 'c-slot');
       slot.id = 'c-slot-' + c.id;
@@ -1010,10 +1131,12 @@ img { max-width: 100%; height: auto; }
       btn.type = 'button';
       btn.onclick = function () { openForm(slot, c.id, c.author); };
       act.appendChild(btn);
-      item.appendChild(act);
+      main.appendChild(act);
 
-      item.appendChild(slot);
-      return item;
+      item.appendChild(main);
+      node.appendChild(item);
+      node.appendChild(slot);
+      return node;
     }
 
     function loadComments() {
@@ -1027,11 +1150,9 @@ img { max-width: 100%; height: auto; }
       // 새로고침 버튼 (최초 1회만 생성)
       var heading = sec.querySelector('.comments-h');
       if (heading && !document.getElementById('c-refresh')) {
-        var rf = el('button', 'c-cancel', '새로고침');
+        var rf = el('button', 'c-refresh', '새로고침');
         rf.id = 'c-refresh';
         rf.type = 'button';
-        rf.style.marginLeft = '10px';
-        rf.style.verticalAlign = 'middle';
         rf.onclick = function () { loadComments(); };
         heading.appendChild(rf);
       }
@@ -1069,6 +1190,7 @@ img { max-width: 100%; height: auto; }
             id: id,
             parent: pid,
             author: (entry.author && entry.author[0] && entry.author[0].name && entry.author[0].name.$t) || '익명',
+            photo: (entry.author && entry.author[0] && entry.author[0]['gd$image'] && entry.author[0]['gd$image'].src) || '',
             content: (entry.content && entry.content.$t) || '',
             date: blogDate(entry.published.$t),
             kids: []
@@ -1123,6 +1245,16 @@ img { max-width: 100%; height: auto; }
 
       if (commentUIBound) { loadComments(); return; }
       commentUIBound = true;
+
+      // 입력창이 두 번째로 로드되면 = 댓글을 보낸 것 → 목록 갱신
+      var frame = document.getElementById('comment-editor');
+      if (frame) {
+        var loads = 0;
+        frame.addEventListener('load', function () {
+          loads++;
+          if (loads > 1) setTimeout(loadComments, 1200);
+        });
+      }
 
       // 새 탭에서 댓글을 쓰고 돌아오면 목록만 갱신
       window.addEventListener('focus', function () {
@@ -1210,7 +1342,7 @@ img { max-width: 100%; height: auto; }
               fc.type = 'button';
               fh.appendChild(fc);
               host.appendChild(fh);
-              var alt = el('p', 'comment-alt');
+              var alt = el('p', 'c-help');
               var write = el('a', null, '새 탭에서 쓰기');
               write.id = 'c-popup-link';
               write.href = popupBase;
